@@ -6,7 +6,6 @@
     <title>Абитуриентам – 1 Медицинский Колледж</title>
     <link rel="preload" as="image" href="acetone-202484-11375-903.jpg">
     <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;600;700;800;900&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
@@ -237,6 +236,7 @@
             letter-spacing: 0.3px;
         }
         .mobile-br { display: none; }
+        .heading-note { display: inline; }
 
         /* ===== КОНТАКТЫ + ДОД ===== */
         .contacts-dod-grid {
@@ -740,7 +740,7 @@
         }
         .print-btn:hover { background: linear-gradient(135deg, #C00000, #900000); transform: translateY(-2px); }
 
-        /* ===== СПОСОБЫ ПОДАЧИ (PNG-иконки в ряд) ===== */
+        /* ===== СПОСОБЫ ПОДАЧИ ===== */
         .ways-grid {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
@@ -989,7 +989,6 @@
             display: inline-block;
         }
 
-        /* Вертикальные карточки документов */
         .doc-cards {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
@@ -1322,7 +1321,6 @@
             .swipe-hint { display: block; }
             .mobile-br { display: block; }
 
-            /* Заголовки на телефоне — единый стиль, полосы сверху/снизу, крупнее */
             .section-heading {
                 flex-direction: column;
                 gap: 0;
@@ -1331,9 +1329,7 @@
                 position: relative;
                 padding: 12px 0;
             }
-            .section-heading .heading-line {
-                display: none;
-            }
+            .section-heading .heading-line { display: none; }
             .section-heading h2 {
                 font-size: clamp(22px, 5.5vw, 28px);
                 letter-spacing: 1px;
@@ -1364,7 +1360,6 @@
                 background: linear-gradient(90deg, transparent, #C00000, #C00000, transparent);
             }
 
-            /* Отступы перед заголовками, чтобы разделы не сливались */
             .section-heading.red,
             .section-heading.blue {
                 margin-top: 60px;
@@ -1374,11 +1369,8 @@
                 font-size: 22px;
                 margin: 0 0 20px;
             }
-            .contacts-block h3 {
-                margin-top: 0;
-            }
+            .contacts-block h3 { margin-top: 0; }
 
-            /* Приписки в заголовках */
             .heading-note {
                 display: block;
                 font-size: 15px;
@@ -1533,6 +1525,107 @@
             .footer-socials a { width: 30px; height: 30px; }
             .footer-socials a svg { width: 14px; height: 14px; }
             .footer-socials a img { width: 16px; height: 16px; }
+        }
+
+        /* ===== ПЕЧАТЬ ЧЕК-ЛИСТА ===== */
+        @media print {
+            body * { visibility: hidden; }
+            #printArea, #printArea * { visibility: visible; }
+            #printArea {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                padding: 14mm;
+                box-sizing: border-box;
+                font-family: 'Mulish', Arial, sans-serif;
+                color: #002060;
+            }
+            #printArea .print-frame {
+                border: 4px solid #002060;
+                border-radius: 14px;
+                padding: 22px 26px 18px;
+                position: relative;
+            }
+            #printArea .print-frame::before {
+                content: '';
+                position: absolute;
+                inset: 6px;
+                border: 1px solid #C00000;
+                border-radius: 10px;
+                pointer-events: none;
+            }
+            #printArea .print-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px;
+                padding-bottom: 12px;
+                margin-bottom: 14px;
+                border-bottom: 2px solid #C00000;
+            }
+            #printArea .print-header .logo {
+                font-size: 12px;
+                font-weight: 900;
+                color: #C00000;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+            #printArea .print-header .title {
+                text-align: right;
+            }
+            #printArea .print-header .title .college {
+                font-size: 11px;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                color: #C00000;
+                font-weight: 800;
+            }
+            #printArea .print-header .title h1 {
+                font-size: 20px;
+                margin: 4px 0 0;
+                color: #002060;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+            #printArea .print-subtitle {
+                font-size: 13px;
+                color: #002060;
+                opacity: 0.8;
+                margin-bottom: 14px;
+            }
+            #printArea .doc-row {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 6px 0;
+                border-bottom: 1px dashed rgba(0,32,96,0.2);
+                font-size: 14px;
+            }
+            #printArea .doc-row:last-child { border-bottom: none; }
+            #printArea .doc-box {
+                width: 16px; height: 16px;
+                border: 2px solid #002060;
+                border-radius: 3px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 12px;
+                font-weight: 900;
+                color: #C00000;
+                flex-shrink: 0;
+            }
+            #printArea .doc-text strong { color: #C00000; }
+            #printArea .print-footer {
+                margin-top: 16px;
+                padding-top: 10px;
+                border-top: 1px solid rgba(0,32,96,0.2);
+                display: flex;
+                justify-content: space-between;
+                font-size: 11px;
+                color: #002060;
+                opacity: 0.7;
+            }
         }
     </style>
 </head>
@@ -1808,7 +1901,7 @@
     <div class="docs-grid">
         <div class="docs-card">
             <h3>Перечень документов</h3>
-            <p class="docs-hint">Отметьте нужные документы, затем нажмите «Распечатать» – на печать уйдет только этот чек-лист (или скачается PDF на телефоне).</p>
+            <p class="docs-hint">Отметьте нужные документы, затем нажмите «Распечатать» – на печать уйдет только этот чек-лист.</p>
             <ul class="checklist" id="checklist">
                 <li><input type="checkbox"><span><strong>Паспорт</strong></span></li>
                 <li><input type="checkbox"><span><strong>Аттестат/Диплом об образовании</strong> (с приложением)</span></li>
@@ -1828,7 +1921,7 @@
         </div>
     </div>
 
-    <!-- ===== СПОСОБЫ ПОДАЧИ (PNG-иконки в ряд) ===== -->
+    <!-- ===== СПОСОБЫ ПОДАЧИ ===== -->
     <div class="section-heading blue">
         <div class="heading-line"></div>
         <h2>Способы подачи документов</h2>
@@ -2317,6 +2410,9 @@
 <!-- ===== ТОСТ ===== -->
 <div class="copy-toast" id="copyToast">Скопировано!</div>
 
+<!-- ===== СКРЫТАЯ ОБЛАСТЬ ПЕЧАТИ ===== -->
+<div id="printArea" style="display:none;"></div>
+
 <!-- ===== ПОДВАЛ ===== -->
 <footer class="footer">
     <div class="footer-container">
@@ -2471,8 +2567,8 @@
         });
     });
 
-    // Печатная форма чек-листа
-    function buildPrintableHTML() {
+    // Печать чек-листа (работает и на телефоне)
+    function printChecklist() {
         const checklist = document.getElementById('checklist');
         const items = checklist.querySelectorAll('li');
         let listHTML = '';
@@ -2487,111 +2583,8 @@
                 </div>`;
         });
 
-        return `
-        <!DOCTYPE html>
-        <html lang="ru">
-        <head>
-            <meta charset="utf-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-            <title>Чек-лист документов – Медицинский колледж №1</title>
-            <style>
-                @page { size: A4; margin: 14mm; }
-                body {
-                    font-family: 'Mulish', Arial, sans-serif;
-                    color: #002060;
-                    margin: 0;
-                    padding: 0;
-                    background: #fff;
-                    font-size: 15px;
-                }
-                .print-frame {
-                    border: 4px solid #002060;
-                    border-radius: 14px;
-                    padding: 22px 26px 18px;
-                    position: relative;
-                }
-                .print-frame::before {
-                    content: '';
-                    position: absolute;
-                    inset: 6px;
-                    border: 1px solid #C00000;
-                    border-radius: 10px;
-                    pointer-events: none;
-                }
-                .print-header {
-                    display: flex;
-                    align-items: center;
-                    justify-content: space-between;
-                    gap: 16px;
-                    padding-bottom: 12px;
-                    margin-bottom: 14px;
-                    border-bottom: 2px solid #C00000;
-                }
-                .print-header .logo {
-                    font-size: 12px;
-                    font-weight: 900;
-                    color: #C00000;
-                    text-transform: uppercase;
-                    letter-spacing: 1px;
-                }
-                .print-header .title {
-                    text-align: right;
-                }
-                .print-header .title .college {
-                    font-size: 11px;
-                    letter-spacing: 1px;
-                    text-transform: uppercase;
-                    color: #C00000;
-                    font-weight: 800;
-                }
-                .print-header .title h1 {
-                    font-size: 20px;
-                    margin: 4px 0 0;
-                    color: #002060;
-                    text-transform: uppercase;
-                    letter-spacing: 1px;
-                }
-                .print-subtitle {
-                    font-size: 13px;
-                    color: #002060;
-                    opacity: 0.8;
-                    margin-bottom: 14px;
-                }
-                .doc-row {
-                    display: flex;
-                    align-items: center;
-                    gap: 10px;
-                    padding: 6px 0;
-                    border-bottom: 1px dashed rgba(0,32,96,0.2);
-                    font-size: 14px;
-                }
-                .doc-row:last-child { border-bottom: none; }
-                .doc-box {
-                    width: 16px; height: 16px;
-                    border: 2px solid #002060;
-                    border-radius: 3px;
-                    display: inline-flex;
-                    align-items: center;
-                    justify-content: center;
-                    font-size: 12px;
-                    font-weight: 900;
-                    color: #C00000;
-                    flex-shrink: 0;
-                }
-                .doc-text strong { color: #C00000; }
-                .print-footer {
-                    margin-top: 16px;
-                    padding-top: 10px;
-                    border-top: 1px solid rgba(0,32,96,0.2);
-                    display: flex;
-                    justify-content: space-between;
-                    font-size: 11px;
-                    color: #002060;
-                    opacity: 0.7;
-                }
-            </style>
-        </head>
-        <body>
+        const printArea = document.getElementById('printArea');
+        printArea.innerHTML = `
             <div class="print-frame">
                 <div class="print-header">
                     <div class="logo">МК №1</div>
@@ -2607,56 +2600,10 @@
                     <span>1medcollege.ru</span>
                 </div>
             </div>
-        </body>
-        </html>`;
-    }
-
-    function isMobileDevice() {
-        return /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|Mobile/i.test(navigator.userAgent);
-    }
-
-    function printChecklist() {
-        const html = buildPrintableHTML();
-
-        // Создаём скрытый iframe
-        const iframe = document.createElement('iframe');
-        iframe.style.position = 'fixed';
-        iframe.style.right = '0';
-        iframe.style.bottom = '0';
-        iframe.style.width = '0';
-        iframe.style.height = '0';
-        iframe.style.border = '0';
-        iframe.style.visibility = 'hidden';
-        document.body.appendChild(iframe);
-
-        const doc = iframe.contentWindow.document;
-        doc.open();
-        doc.write(html);
-        doc.close();
-
-        // Ждём загрузки и вызываем печать
-        iframe.onload = () => {
-            setTimeout(() => {
-                try {
-                    iframe.contentWindow.focus();
-                    iframe.contentWindow.print();
-                } catch (e) {
-                    // Запасной вариант — новое окно
-                    const win = window.open('', '_blank');
-                    if (win) {
-                        win.document.write(html);
-                        win.document.close();
-                        win.focus();
-                    } else {
-                        alert('Разрешите всплывающие окна, чтобы сохранить PDF.');
-                    }
-                }
-                // Удаляем iframe после печати
-                setTimeout(() => {
-                    if (iframe.parentNode) document.body.removeChild(iframe);
-                }, 1000);
-            }, 600);
-        };
+        `;
+        printArea.style.display = 'block';
+        window.print();
+        printArea.style.display = 'none';
     }
 </script>
 
