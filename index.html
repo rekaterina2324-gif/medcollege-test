@@ -2472,7 +2472,7 @@
     });
 
     // Печатная форма чек-листа + PDF на телефоне
-    function buildPrintableHTML() {
+        function buildPrintableHTML() {
         const checklist = document.getElementById('checklist');
         const items = checklist.querySelectorAll('li');
         let listHTML = '';
@@ -2492,6 +2492,7 @@
         <html lang="ru">
         <head>
             <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
             <title>Чек-лист документов – Медицинский колледж №1</title>
             <style>
                 @page { size: A4; margin: 14mm; }
@@ -2587,6 +2588,26 @@
                     color: #002060;
                     opacity: 0.7;
                 }
+                .print-btn-inner {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 8px;
+                    margin: 16px auto 0;
+                    background: #002060;
+                    color: #ffffff;
+                    border: none;
+                    border-radius: 30px;
+                    padding: 12px 24px;
+                    font-family: 'Mulish', Arial, sans-serif;
+                    font-size: 13px;
+                    font-weight: 800;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                    cursor: pointer;
+                }
+                @media print {
+                    .print-btn-inner { display: none; }
+                }
             </style>
         </head>
         <body>
@@ -2605,6 +2626,7 @@
                     <span>1medcollege.ru</span>
                 </div>
             </div>
+            <button class="print-btn-inner" onclick="window.print()">🖨 Сохранить в PDF</button>
         </body>
         </html>`;
     }
@@ -2614,36 +2636,22 @@
     }
 
     function printChecklist() {
-        if (typeof html2pdf === 'undefined') {
-            alert('Не удалось загрузить модуль PDF. Попробуйте еще раз.');
-            return;
-        }
         const html = buildPrintableHTML();
 
-        if (isMobileDevice()) {
-            const container = document.createElement('div');
-            container.innerHTML = html;
-            document.body.appendChild(container);
-            const opt = {
-                margin: 0,
-                filename: 'чек-лист-документов.pdf',
-                image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2, useCORS: true },
-                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-            };
-            setTimeout(() => {
-                html2pdf().set(opt).from(container).save().then(() => {
-                    document.body.removeChild(container);
-                });
-            }, 300);
+        // Открываем новое окно с готовым HTML и кнопкой «Сохранить в PDF»
+        const win = window.open('', '_blank', 'width=800,height=900');
+        if (!win) {
+            alert('Не удалось открыть окно. Разрешите всплывающие окна в браузере.');
             return;
         }
-
-        const win = window.open('', '_blank', 'width=800,height=900');
         win.document.write(html);
         win.document.close();
         win.focus();
-        setTimeout(() => { win.print(); }, 300);
+
+        // Даём время шрифтам и стилям загрузиться, потом печать
+        setTimeout(() => {
+            try { win.print(); } catch (e) {}
+        }, 500);
     }
 </script>
 
