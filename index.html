@@ -1364,11 +1364,29 @@
                 background: linear-gradient(90deg, transparent, #C00000, #C00000, transparent);
             }
 
-            /* Контакты и ДОД на телефоне */
+            /* Отступы перед заголовками, чтобы разделы не сливались */
+            .section-heading.red,
+            .section-heading.blue {
+                margin-top: 60px;
+            }
             .contacts-block h3,
             .dod-block h3 {
                 font-size: 22px;
                 margin: 0 0 20px;
+            }
+            .contacts-block h3 {
+                margin-top: 0;
+            }
+
+            /* Приписки в заголовках */
+            .heading-note {
+                display: block;
+                font-size: 15px;
+                font-weight: 400;
+                letter-spacing: 0.5px;
+                text-transform: none;
+                margin-top: 4px;
+                opacity: 0.9;
             }
 
             .big-subtitle-note { font-size: 13px; margin: 0 auto 14px; }
@@ -1468,7 +1486,6 @@
 
             .faq-question-text { font-size: 1rem; }
 
-            /* Уменьшаем разрывы после заголовков и между блоками */
             .contacts-dod-grid { gap: 24px; margin-bottom: 30px; }
             .docs-grid { margin-bottom: 16px; }
             .ways-grid { margin-bottom: 30px; }
@@ -1599,7 +1616,7 @@
     <!-- ===== КОНТАКТЫ + ДОД ===== -->
     <section class="contacts-dod-grid" id="contactsBlock">
         <div class="contacts-block">
-            <h3>Контакты<br class="mobile-br">приемной комиссии</h3>
+            <h3>Контакты<br class="mobile-br"> приемной комиссии</h3>
             <div class="contact-line"><strong>Адрес:</strong> ул. Зайцева, 28</div>
             <div class="contact-line"><strong>Телефон:</strong> <a href="tel:+79112725325">8 (911) 272-53-25</a></div>
             <div class="contact-line"><strong>Почта:</strong> <a href="mailto:mk1primcom@yandex.ru" class="copy-email" title="Нажмите, чтобы скопировать">mk1primcom@yandex.ru</a></div>
@@ -1624,7 +1641,7 @@
             <a href="#mapBlock" class="map-arrow-btn">Посмотреть на карте →</a>
         </div>
         <div class="dod-block">
-            <h3>Дни открытых<br class="mobile-br">дверей</h3>
+            <h3>Дни открытых<br class="mobile-br"> дверей</h3>
             <img src="ДОД.jpg" alt="Дни открытых дверей">
         </div>
     </section>
@@ -1929,7 +1946,7 @@
     <div class="meet-block">
         <div class="section-heading blue">
             <div class="heading-line"></div>
-            <h2>Загляни за пределы приемной комиссии<br>и узнай о нас больше!</h2>
+            <h2>Загляни за пределы приемной комиссии<span class="heading-note">и узнай о нас больше!</span></h2>
             <div class="heading-line"></div>
         </div>
         <p class="swipe-hint">Листайте карточки в сторону →</p>
@@ -1968,7 +1985,7 @@
     <!-- ===== ОФИЦИАЛЬНЫЕ ДОКУМЕНТЫ И ПАМЯТКИ ===== -->
     <div class="section-heading blue">
         <div class="heading-line"></div>
-        <h2>Официальные документы<br class="mobile-br">и памятки</h2>
+        <h2>Официальные документы<span class="heading-note">и памятки</span></h2>
         <div class="heading-line"></div>
     </div>
 
