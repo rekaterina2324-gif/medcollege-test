@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Абитуриентам – 1 Медицинский Колледж</title>
+    <link rel="preload" as="image" href="acetone-202484-11375-903.jpg">
     <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;600;700;800;900&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
@@ -116,7 +117,7 @@
         .hero-half .center-text {
             position: relative; z-index: 2; text-align: center;
             max-width: 90%; margin-top: -20px;
-            font-family: 'Century Gothic', 'CenturyGothic', 'AppleGothic', sans-serif;
+            font-family: 'Mulish', sans-serif;
         }
         .hero-half .center-text h1 {
             font-weight: 900;
@@ -137,7 +138,7 @@
             color: rgba(255, 255, 255, 0.92);
             text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
             max-width: 780px; margin: 0 auto; line-height: 1.6;
-            font-family: 'Century Gothic', 'CenturyGothic', 'AppleGothic', sans-serif;
+            font-family: 'Mulish', sans-serif;
         }
         .hero-half .scroll-down {
             position: absolute;
@@ -226,7 +227,6 @@
             font-weight: 500;
         }
 
-        /* Подсказка «листайте в сторону» */
         .swipe-hint {
             display: none;
             text-align: center;
@@ -237,6 +237,7 @@
             letter-spacing: 0.3px;
         }
         .mobile-br { display: none; }
+
         /* ===== КОНТАКТЫ + ДОД ===== */
         .contacts-dod-grid {
             display: grid;
@@ -247,7 +248,7 @@
         }
         .contacts-block h3,
         .dod-block h3 {
-            font-family: 'Century Gothic', 'CenturyGothic', 'AppleGothic', sans-serif;
+            font-family: 'Mulish', sans-serif;
             font-size: 1.6rem;
             font-weight: 700;
             color: #C00000;
@@ -313,7 +314,7 @@
         .door-sign::before { top: 6px; left: 6px; border-right: none; border-bottom: none; }
         .door-sign::after { bottom: 6px; right: 6px; border-left: none; border-top: none; }
         .door-sign .door-title {
-            font-family: 'Century Gothic', 'CenturyGothic', 'AppleGothic', sans-serif;
+            font-family: 'Mulish', sans-serif;
             font-size: 13px;
             font-weight: 800;
             letter-spacing: 2px;
@@ -416,30 +417,11 @@
             text-align: center;
             margin: 0 auto 30px;
         }
-        .specialties-title {
-            font-family: 'Impact', 'Arial Black', sans-serif;
-            font-size: 5rem;
-            font-weight: bold;
-            color: #000000;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin: 0;
-            position: relative;
-            z-index: 2;
-            display: inline-block;
-        }
-        .future-text {
-            font-family: 'Freestyle Script', 'Segoe Script', 'Brush Script MT', cursive;
-            font-size: 3.5rem;
-            color: #C00000;
-            position: absolute;
-            bottom: -40px;
-            right: 50%;
-            transform: translateX(120%);
-            white-space: nowrap;
-            z-index: 3;
-            text-shadow: 1px 1px 0 rgba(0,0,0,0.05);
-            letter-spacing: 1px;
+        .specialties-img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
         }
 
         .specialties-grid {
@@ -528,7 +510,7 @@
             background: linear-gradient(135deg, #900000, #C00000);
             color: #ffffff;
             text-decoration: none;
-            font-size: 15px;
+            font-size: clamp(12px, 1.2vw, 15px);
             font-weight: 900;
             letter-spacing: 0.5px;
             text-transform: uppercase;
@@ -537,6 +519,9 @@
             box-shadow: 0 10px 26px rgba(192, 0, 0, 0.3);
             transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
             border-right: 2px solid rgba(255,255,255,0.25);
+            flex: 1 1 280px;
+            justify-content: space-between;
+            line-height: 1.25;
         }
         .big-info-btn:first-child { border-radius: 12px 0 0 12px; }
         .big-info-btn:last-child { border-radius: 0 12px 12px 0; border-right: none; }
@@ -1053,12 +1038,19 @@
             background: #ffffff;
             width: 100%;
             max-width: 100%;
+            position: relative;
+            aspect-ratio: 16 / 9;
+            min-height: 260px;
         }
         .map-block iframe {
-            display: block;
-            width: 100%;
-            height: 400px;
+            position: absolute;
+            inset: 0;
+            width: 100% !important;
+            height: 100% !important;
+            min-width: 0;
+            min-height: 0;
             border: none;
+            display: block;
         }
 
         /* ===== FAQ ===== */
@@ -1312,8 +1304,12 @@
             .main-menu::-webkit-scrollbar { display: none; }
             .main-menu a { font-size: 9px; }
 
-            /* Хедер во весь экран */
-            .hero-half { min-height: 100svh; height: 100vh; }
+            .hero-half {
+                min-height: 460px;
+                height: 88svh;
+                max-height: 760px;
+                background-attachment: scroll;
+            }
             .hero-half .center-text h1 { font-size: 3rem; letter-spacing: 2px; }
             .hero-half .center-text .white-line { width: 160px; }
             .hero-half .center-text .desc-on-photo { font-size: 1.1rem; max-width: 90%; }
@@ -1326,13 +1322,11 @@
             .campaign-year-big { font-size: 2.2rem; }
             .campaign-card { font-size: 13px; padding: 18px 16px; }
 
-            /* Свайпы: подсказка видна только на мобильных */
             .swipe-hint { display: block; }
+            .mobile-br { display: block; }
 
             /* Специальности — свайп */
-            .specialties-title { font-size: 2.6rem; }
             .specialties-title-wrap { margin: 0 auto 24px; }
-            .future-text { font-size: 1.4rem; right: 50%; transform: translateX(40%); bottom: -18px; }
             .specialties-grid {
                 display: flex;
                 gap: 14px;
@@ -1363,8 +1357,9 @@
                 justify-content: space-between;
                 text-align: left;
                 line-height: 1.25;
+                flex: 1 1 auto;
             }
-            .mobile-br { display: block; }
+
             /* План приема — компактнее + прокрутка */
             .plan-table { font-size: 12px; min-width: 720px; }
             .plan-table th { padding: 10px 6px; font-size: 11px; }
@@ -1416,19 +1411,16 @@
             .target-banner .tb-content { padding: 0 18px; }
             .target-banner .tb-arrow { font-size: 2rem; }
 
-            /* Карта — фиксируем */
+            /* Карта */
             .map-block {
-                width: 100%;
-                max-width: 100%;
+                aspect-ratio: 4 / 3;
+                min-height: 240px;
                 margin-left: 0;
                 margin-right: 0;
-                border-radius: 16px;
             }
             .map-block iframe {
-                display: block;
-                width: 100%;
-                height: 320px;
-                min-height: 320px;
+                width: 100% !important;
+                height: 100% !important;
             }
 
             .faq-question-text { font-size: 1rem; }
@@ -1451,11 +1443,7 @@
             .top-bar-right a { width: 20px; height: 20px; }
             .main-menu { padding: 7px 12px; gap: 10px; top: 35px; }
             .main-menu a { font-size: 8px; }
-                        .map-block iframe {
-                height: 300px;
-                min-height: 300px;
-            }
-.hero-half { min-height: 100svh; height: 100vh; }
+            .hero-half { min-height: 420px; height: 85svh; max-height: 700px; }
             .hero-half .center-text h1 { font-size: 2.2rem; letter-spacing: 1.5px; }
             .hero-half .center-text .white-line { width: 120px; height: 2px; }
             .hero-half .center-text .desc-on-photo { font-size: 0.95rem; max-width: 95%; }
@@ -1465,10 +1453,9 @@
             .section-heading h2 { font-size: 16px; }
             .big-subtitle-note { font-size: 12px; }
             .campaign-year-big { font-size: 1.8rem; }
-            .specialties-title { font-size: 2rem; }
-            .future-text { font-size: 1.1rem; transform: translateX(15%); bottom: -14px; }
             .ways-grid .way-card { flex: 0 0 180px; }
             .doc-cards { grid-template-columns: 1fr 1fr; }
+            .map-block iframe { height: 300px; }
             .footer { padding: 36px 16px 20px; }
             .footer-container { gap: 26px; }
             .footer-brand img { max-width: 150px; }
@@ -1620,12 +1607,11 @@
 
     <!-- ===== СПЕЦИАЛЬНОСТИ ===== -->
     <div class="specialties-title-wrap">
-        <div class="specialties-title">НАШИ СПЕЦИАЛЬНОСТИ</div>
-        <div class="future-text">ваше будущее</div>
+        <img class="specialties-img" src="Наши специальности.png" alt="Наши специальности — ваше будущее">
     </div>
     <p class="swipe-hint">Листайте карточки в сторону →</p>
     <section class="specialties-grid">
-        <a href="СД.HTML" class="spec-card">
+        <a href="СД.html" class="spec-card">
             <img src="СД.jpeg" alt="Сестринское дело">
             <div class="spec-card-body">
                 <h3>Сестринское дело</h3>
@@ -2471,10 +2457,12 @@
                     margin-bottom: 14px;
                     border-bottom: 2px solid #C00000;
                 }
-                .print-header .logo img {
-                    height: 64px;
-                    width: auto;
-                    display: block;
+                .print-header .logo {
+                    font-size: 12px;
+                    font-weight: 900;
+                    color: #C00000;
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
                 }
                 .print-header .title {
                     text-align: right;
@@ -2536,9 +2524,7 @@
         <body>
             <div class="print-frame">
                 <div class="print-header">
-                    <div class="logo">
-                        <img src="Логотип белый.png" alt="Логотип" onerror="this.style.display='none'">
-                    </div>
+                    <div class="logo">МК №1</div>
                     <div class="title">
                         <div class="college">СПб ГБПОУ «Медицинский колледж №1»</div>
                         <h1>Перечень документов</h1>
@@ -2560,9 +2546,13 @@
     }
 
     function printChecklist() {
+        if (typeof html2pdf === 'undefined') {
+            alert('Не удалось загрузить модуль PDF. Попробуйте еще раз.');
+            return;
+        }
         const html = buildPrintableHTML();
 
-        if (isMobileDevice() && typeof html2pdf !== 'undefined') {
+        if (isMobileDevice()) {
             const container = document.createElement('div');
             container.innerHTML = html;
             document.body.appendChild(container);
@@ -2573,9 +2563,11 @@
                 html2canvas: { scale: 2, useCORS: true },
                 jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
             };
-            html2pdf().set(opt).from(container).save().then(() => {
-                document.body.removeChild(container);
-            });
+            setTimeout(() => {
+                html2pdf().set(opt).from(container).save().then(() => {
+                    document.body.removeChild(container);
+                });
+            }, 300);
             return;
         }
 
