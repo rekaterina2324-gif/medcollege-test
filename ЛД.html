@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Лечебное дело — Медицинский колледж №1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Century Gothic', 'CenturyGothic', 'AppleGothic', sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            background: white;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Основной блок (первый экран) */
+        .med-college-hero {
+            width: 100%;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: auto;
+            min-width: 100%;
+            min-height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 1;
+        }
+
+        .hero-text {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        .logo {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            z-index: 3;
+            max-width: 180px;
+            width: 15%;
+            min-width: 100px;
+            height: auto;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .logo:active {
+            opacity: 0.7;
+        }
+
+        .college-title {
+            position: absolute;
+            top: 60px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: white;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .college-title:active {
+            opacity: 0.7;
+        }
+
+        .college-title-mobile {
+            display: none;
+        }
+
+        .specialty-title {
+            font-size: 4rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: white;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            margin: 0;
+            max-width: 90%;
+            line-height: 1.3;
+        }
+
+        /* Кнопка назад */
+        .back-button {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 55px;
+            height: 55px;
+            background: #002060;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 32, 96, 0.3);
+            text-decoration: none;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+        }
+
+        .back-button:hover {
+            background: #C00000;
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(192, 0, 0, 0.4);
+        }
+
+        .back-button:active {
+            transform: scale(0.95);
+        }
+
+        .back-icon {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* Стрелка вниз - ведёт на контент */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            cursor: pointer;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-arrow {
+            width: 40px;
+            height: 40px;
+            border-left: 2px solid white;
+            border-bottom: 2px solid white;
+            transform: rotate(-45deg);
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .scroll-arrow:hover {
+            opacity: 0.7;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(15px);
+            }
+        }
+
+        /* ========== БЛОК С КАРТИНКОЙ ========== */
+        .info-block {
+            background: white;
+            padding: 60px 20px;
+            overflow: hidden;
+        }
+
+        .block-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .divider {
+            width: 100%;
+            max-width: 400px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #002060, #002060, transparent);
+            margin: 0 auto 20px;
+        }
+
+        .block-title h2 {
+            font-family: 'Century Gothic', 'CenturyGothic', 'AppleGothic', sans-serif;
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #C00000;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .divider-gradient {
+            width: 100%;
+            max-width: 400px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #002060, #002060, transparent);
+            margin: 20px auto 0;
+        }
+
+        /* Контейнер для анимированных картинок */
+        .animation-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            position: relative;
+            overflow: visible;
+            min-height: 650px;
+        }
+
+        .image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .image-left {
+            position: absolute;
+            left: -20%;
+            top: 0;
+            width: 75%;
+            z-index: 2;
+        }
+
+        .image-left img {
+            width: 100%;
+            height: 600px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .image-right {
+            position: absolute;
+            top: 0;
+            right: 5%;
+            width: 75%;
+            z-index: 1;
+            transition: transform 0.8s cubic-bezier(0.33, 1, 0.68, 1);
+            transform: translateX(-100%);
+        }
+
+        .image-right img {
+            width: 100%;
+            height: 600px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .animation-container.reveal .image-right {
+            transform: translateX(0);
+        }
+
+        /* ========== СЛАЙД-ШОУ ========== */
+        .slideshow-section {
+            background: #f5f5f5;
+            padding: 60px 20px;
+        }
+
+        .slideshow-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: 28px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .slideshow-slides {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .slideshow-slide {
+            min-width: 100%;
+            flex-shrink: 0;
+        }
+
+        .slideshow-slide img {
+            width: 100%;
+            height: 720px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .slideshow-prev, .slideshow-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 32, 96, 0.7);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .slideshow-prev { left: 20px; }
+        .slideshow-next { right: 20px; }
+
+        .slideshow-prev:hover, .slideshow-next:hover {
+            background: #C00000;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .slideshow-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #C00000;
+            width: 25px;
+            border-radius: 10px;
+        }
+
+        .dot:hover { background: #C00000; }
+
+        /* ========== БЛОКИ С ТЕКСТОМ ========== */
+        .profession-info {
+            background: white;
+            padding: 60px 20px;
+        }
+
+        .profession-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .profession-container p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .profession-container h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #002060;
+            margin: 35px 0 20px 0;
+        }
+
+        .profession-container h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #002060;
+            margin: 25px 0 15px 0;
+        }
+
+        .duties-box {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .duties-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .duties-box li {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #333;
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .duties-box li::before {
+            content: "●";
+            color: #C00000;
+            font-size: 1rem;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        /* ========== ИНФОРМАЦИОННЫЕ БЛОКИ ========== */
+        .info-section {
+            background: white;
+            padding: 40px 20px;
+        }
+
+        .info-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .info-container p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .info-list {
+            list-style: none;
+            padding-left: 0;
+            margin: 20px 0;
+        }
+
+        .info-list li {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #333;
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .info-list li::before {
+            content: "●";
+            color: #C00000;
+            font-size: 1rem;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .warning-box {
+            background: #fef5f5;
+            border-left: 4px solid #C00000;
+            border-radius: 16px;
+            padding: 25px 30px;
+            margin: 30px 0;
+        }
+
+        .warning-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .warning-box li {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #333;
+            padding-left: 30px;
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .warning-box li::before {
+            content: "❗";
+            color: #C00000;
+            font-size: 1rem;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        /* ========== КНОПКИ (скопированы с главной страницы) ========== */
+        .main-buttons-section {
+            background: white;
+            padding: 40px 20px;
+        }
+
+        .main-buttons-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .main-buttons-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .main-link-btn {
+            flex: 1;
+            background: #002060;
+            color: white;
+            font-family: 'Century Gothic', 'CenturyGothic', 'AppleGothic', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            min-width: 200px;
+        }
+
+        .main-link-btn:hover {
+            background: #C00000;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(192, 0, 0, 0.3);
+        }
+
+        /* ========== БЛОК FAQ ========== */
+        .faq-section {
+            background: white;
+            padding: 40px 20px 80px;
+            text-align: center;
+        }
+
+        .faq-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .faq-question:hover {
+            color: #C00000;
+        }
+
+        .faq-question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #002060;
+            padding-right: 20px;
+        }
+
+        .faq-icon {
+            font-size: 1.5rem;
+            color: #002060;
+            transition: transform 0.3s ease;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+            color: #C00000;
+        }
+
+        .faq-answer {
+            display: none;
+            padding-bottom: 0;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+            animation: smoothOpen 0.3s ease;
+        }
+
+        @keyframes smoothOpen {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .faq-answer-content {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #333;
+            background: #f9fafc;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        .faq-answer-content ul, .faq-answer-content ol {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .faq-answer-content li {
+            margin: 5px 0;
+        }
+
+        .faq-answer-content strong {
+            color: #C00000;
+        }
+
+        /* ========== МОДАЛЬНЫЕ ОКНА ========== */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 50px auto;
+            padding: 40px;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 28px;
+            position: relative;
+            animation: modalFade 0.3s ease;
+        }
+
+        @keyframes modalFade {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #999;
+            transition: 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #002060;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #002060;
+            margin-bottom: 20px;
+        }
+
+        .modal-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .modal-text strong {
+            color: #C00000;
+        }
+
+        /* ========== ДВУХКОЛОНОЧНЫЙ МАКЕТ ========== */
+        .two-columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .two-columns .info-section {
+            flex: 1;
+            min-width: 300px;
+            padding: 0;
+        }
+
+        .two-columns .info-container {
+            max-width: 100%;
+            padding: 0;
+        }
+
+/* Адаптив для телефонов */
+@media (max-width: 550px) {
+    .college-title-desktop {
+        display: none;
+    }
+    
+    .college-title-mobile {
+        display: block;
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        left: auto;
+        text-align: right;
+        font-size: 0.8rem;
+        font-weight: 400;
+        letter-spacing: 1px;
+        color: white;
+        text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        line-height: 1.3;
+        padding: 0;
+        max-width: 60%;
+        z-index: 4;
+        background: transparent;
+    }
+            .specialty-title { font-size: 1.4rem; letter-spacing: 1px; }
+            
+            /* ========== ФОН ========== */
+            .hero-background {
+                object-position: 30% 80%;
+            }
+            
+            .back-button { bottom: 20px; left: 20px; width: 45px; height: 45px; }
+            .back-icon { width: 24px; height: 24px; }
+            .scroll-arrow { width: 30px; height: 30px; }
+            .block-title h2 { font-size: 0.9rem; }
+            
+            /* ========== АНИМАЦИЯ ОТКЛЮЧЕНА, ОДНА КАРТИНКА ========== */
+            .image-wrapper {
+                position: relative;
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            .image-left {
+                position: relative;
+                left: 0;
+                width: 100%;
+                z-index: 2;
+            }
+            .image-left img {
+                width: 100%;
+                height: auto;
+                max-height: 380px;
+                object-fit: contain;
+                src: url("ЛДМВ.png");
+            }
+            .image-right {
+                display: none;
+            }
+            
+            /* Заменяем картинку на мобильную версию */
+            .image-left img {
+                content: url("ЛДМВ.png");
+            }
+/* ========== СЛАЙД-ШОУ (ФИКСИРОВАННЫЙ РАЗМЕР) ========== */
+.slideshow-section {
+    padding: 30px 15px;
+}
+.slideshow-container {
+    border-radius: 16px;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+.slideshow-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.slideshow-slide img {
+    width: 100%;
+    height: 180px;          /* УМЕНЬШЕННАЯ ВЫСОТА */
+    object-fit: contain;    /* Фото помещается целиком, не обрезается */
+    display: block;
+}
+.slideshow-prev, .slideshow-next {
+    width: 30px;
+    height: 30px;
+    font-size: 1rem;
+}
+.slideshow-prev { left: 8px; }
+.slideshow-next { right: 8px; }
+            
+            /* ========== ОТСТУПЫ ДЛЯ ТЕКСТА ========== */
+            .profession-container, .info-container {
+                padding: 0 15px;
+            }
+            .info-section {
+                padding: 30px 0;
+            }
+            .two-columns .info-section {
+                padding: 20px 0;
+            }
+            .two-columns .info-container {
+                padding: 0 15px;
+            }
+            .duties-box, .warning-box {
+                padding: 15px 20px;
+                margin: 20px 0;
+            }
+            .duties-box li, .warning-box li, .info-list li {
+                font-size: 0.85rem;
+            }
+            .main-buttons-row { flex-direction: column; }
+            .main-link-btn { width: 100%; }
+            .faq-section { padding: 40px 15px 60px; }
+            .faq-question-text { font-size: 0.85rem; padding-right: 10px; }
+            .faq-answer-content { font-size: 0.8rem; padding: 12px; }
+            .two-columns { flex-direction: column; gap: 0; }
+            .two-columns .info-section { min-width: auto; }
+            .info-container p, .profession-container p {
+                padding: 0;
+                margin-bottom: 15px;
+            }
+            .info-list li, .duties-box li, .warning-box li {
+                word-break: break-word;
+            }
+        }
+            
+    </style>
+</head>
+<body>
+    <!-- КНОПКА НАЗАД -->
+    <a href="index.html" class="back-button">
+        <img class="back-icon" src="Стрелка.png" alt="Назад">
+    </a>
+
+    <!-- ПЕРВЫЙ ЭКРАН -->
+    <div class="med-college-hero">
+        <img class="hero-background" src="ЛД.jpg" alt="Лечебное дело">
+        <div class="hero-overlay"></div>
+        <img class="logo" src="Логотип колледжа с белыми буквами.png" alt="Логотип колледжа" onclick="window.location.href='index.html'">
+        <div class="hero-text">
+            <div class="college-title college-title-desktop" onclick="window.location.href='index.html'">
+                СПб ГБПОУ "МЕДИЦИНСКИЙ КОЛЛЕДЖ №1"
+            </div>
+            <div class="college-title-mobile" onclick="window.location.href='index.html'">
+                СПб ГБПОУ<br>
+                "МЕДИЦИНСКИЙ<br>
+                КОЛЛЕДЖ №1"
+            </div>
+            <div class="specialty-title">31.02.01<br>ЛЕЧЕБНОЕ ДЕЛО</div>
+        </div>
+        <div class="scroll-indicator" onclick="document.getElementById('contentStart').scrollIntoView({ behavior: 'smooth' });">
+            <div class="scroll-arrow"></div>
+        </div>
+    </div>
+
+    <!-- БЛОК С АНИМИРОВАННОЙ КАРТИНКОЙ -->
+    <div id="contentStart" class="info-block">
+        <div class="block-title">
+            <div class="divider"></div>
+            <h2>31.02.01. Лечебное дело <br> после 11 класса</h2>
+            <div class="divider-gradient"></div>
+        </div>
+        <div class="animation-container" id="animLD">
+            <div class="image-wrapper">
+                <div class="image-left"><img src="Синий аттестат.png" alt="Аттестат"></div>
+                <div class="image-right"><img src="ЛД.png" alt="Лечебное дело"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- СЛАЙД-ШОУ -->
+    <div class="slideshow-section">
+        <div class="slideshow-container">
+            <div class="slideshow-slides" id="slideshowSlides">
+                <div class="slideshow-slide"><img src="Ф1.jpg" alt="Слайд 1"></div>
+                <div class="slideshow-slide"><img src="Ф2.jpg" alt="Слайд 2"></div>
+                <div class="slideshow-slide"><img src="Ф3.jpg" alt="Слайд 3"></div>
+                <div class="slideshow-slide"><img src="Ф4.jpg" alt="Слайд 4"></div>
+                <div class="slideshow-slide"><img src="Ф5.jpg" alt="Слайд 5"></div>
+            </div>
+            <button class="slideshow-prev" id="prevBtn">❮</button>
+            <button class="slideshow-next" id="nextBtn">❯</button>
+            <div class="slideshow-dots" id="dotsContainer"></div>
+        </div>
+    </div>
+
+    <!-- БЛОК С ТЕКСТОМ О ПРОФЕССИИ -->
+    <div class="profession-info">
+        <div class="profession-container">
+            <div class="block-title">
+                <div class="divider"></div>
+                <h2>ОБЩАЯ ХАРАКТЕРИСТИКА СПЕЦИАЛЬНОСТИ<br>«ФЕЛЬДШЕР»</h2>
+                <div class="divider-gradient"></div>
+            </div>
+            
+            <p>Фельдшер по определению толкового словаря Ожегова С.И., – это помощник врача, лицо со средним медицинским образованием, осуществляющий лечебную и санитарно-профилактическую помощь. Вся деятельность медицинских работников посвящена людям, борьбе за их здоровье и долголетие. Эмблема медицины – змея, обвивающая чашу. Эта эмблема восходит к древнему культу животных. Змея издавна считалась олицетворением змеиного яда, с незапамятных времен применявшегося людьми в лечебных целях. В государствах Древнего мира (Индии, Риме, Греции) уже за несколько веков до нашей эры были люди, которые занимались врачеванием (лечением). Они вели кочевой образ жизни, поэтому людей принимали в палатках, которые раскидывали прямо на городских площадях. В настоящее время в стране создана разветвленная сеть больниц, диспансеров, санаториев и оздоровительных комплексов, в которых трудятся сотни тысяч людей медицинской профессии. Профессия фельдшера – одна из них. Фельдшер является помощником врача и работает под его наблюдением, но в определенных условиях фельдшер имеет право самостоятельно обслуживать больных и оказывать им доврачебную помощь. Фельдшер работает в лечебно-профилактических, санитарно-противоэпидемиологических медицинских учреждениях, в фельдшерско-акушерских и здравпунктах, бригадах «Скорой помощи», лабораториях.</p>
+            
+            <h4>В обязанности фельдшера входят:</h4>
+            <div class="duties-box">
+                <ul>
+                    <li>оказание лечебно- и санитарно-профилактической помощи, первой неотложной медицинской помощи;</li>
+                    <li>проведение лабораторных исследований;</li>
+                    <li>проведение диагностики типичных случаев наиболее часто встречающихся заболеваний и назначение лечения;</li>
+                    <li>оказание медицинской помощи при беременности и родах;</li>
+                    <li>осуществление текущего санитарного надзора, организация и проведение противоэпидемических мероприятий;</li>
+                    <li>проведение санитарно-просветительной работы и пропаганды здорового образа жизни среди населения.</li>
+                </ul>
+            </div>
+            
+            <p>Работа фельдшера имеет четкий определенный характер осуществляется в соответствии с действующими: должностными обязанностями; правилами, инструкциями, руководящими материалами; законодательными и директивными документами здравоохранения; основными аспектами деятельности лечебно- и санитарно-профилактических учреждений; правилами техники безопасности при работе с медицинским инструментом и оборудованием; нормами профессиональной этики. Таким образом, основная цель деятельности фельдшера – оказание доврачебной медицинской помощи больным и пострадавшим. Однако в его работе встречаются ситуации и проблемы, требующие нестандартных решений, иногда в экстренном порядке.</p>
+        </div>
+    </div>
+
+    <!-- ДВУХКОЛОНОЧНЫЕ БЛОКИ -->
+    <div class="two-columns">
+        <!-- ФАКТОРЫ ПСИХОФИЗИОЛОГИЧЕСКОЙ НАПРЯЖЕННОСТИ -->
+        <div class="info-section">
+            <div class="info-container">
+                <div class="block-title">
+                    <div class="divider"></div>
+                    <h2>ФАКТОРЫ ПСИХОФИЗИОЛОГИЧЕСКОЙ НАПРЯЖЕННОСТИ</h2>
+                    <div class="divider-gradient"></div>
+                </div>
+                <p>Психофизиологическую напряженность в работу специалиста могут вносить следующие факторы:</p>
+                <ul class="info-list">
+                    <li>повышенная ответственность за жизнь и здоровье людей и моральная;</li>
+                    <li>постоянное общение с людьми (больными, здоровыми) и связанное с этим эмоциональное напряжение;</li>
+                    <li>физические нагрузки (работа в ночные смены, в постоянном передвижении, возможность экстренных вызовов к больным);</li>
+                    <li>возможность неожиданной опасности, связанной с риском для здоровья больного и собственного (ожоги, порезы, поражение электрическим током, инфицирование);</li>
+                    <li>нарушение социальной потребности в эстетических ощущениях при восприятии другого человека (возрастные и физические особенности пациента, нечистоплотность).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ТРЕБОВАНИЯ ПРОФЕССИИ К ИНДИВИДУАЛЬНЫМ СПОСОБНОСТЯМ -->
+        <div class="info-section">
+            <div class="info-container">
+                <div class="block-title">
+                    <div class="divider"></div>
+                    <h2>ТРЕБОВАНИЯ ПРОФЕССИИ<br>К ИНДИВИДУАЛЬНЫМ СПОСОБНОСТЯМ</h2>
+                    <div class="divider-gradient"></div>
+                </div>
+                <ul class="info-list">
+                    <li>нервно-психическая устойчивость;</li>
+                    <li>аналитическое мышление;</li>
+                    <li>хорошая долговременная, логическая и сенсорная (зрительная, слуховая, обонятельная, тактильная) память;</li>
+                    <li>умение соизмерять и дозировать усилия;</li>
+                    <li>произвольное внимание;</li>
+                    <li>физическая выносливость;</li>
+                    <li>высокая координация движения рук, чувствительность пальцев рук;</li>
+                    <li>правильное цветоощущение;</li>
+                    <li>четкая речь.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="two-columns">
+        <!-- ТРЕБОВАНИЯ ПРОФЕССИИ К ЛИЧНОСТНЫМ КАЧЕСТВАМ -->
+        <div class="info-section">
+            <div class="info-container">
+                <div class="block-title">
+                    <div class="divider"></div>
+                    <h2>ТРЕБОВАНИЯ ПРОФЕССИИ<br>К ЛИЧНОСТНЫМ КАЧЕСТВАМ</h2>
+                    <div class="divider-gradient"></div>
+                </div>
+                <ul class="info-list">
+                    <li>стрессоустойчивость;</li>
+                    <li>умение управлять собой, личная организованность;</li>
+                    <li>социальный интеллект (умение понимать поведение других людей);</li>
+                    <li>коммуникативные способности;</li>
+                    <li>ответственность;</li>
+                    <li>способность сопереживать больным;</li>
+                    <li>доброжелательность;</li>
+                    <li>способность правильно ориентироваться в экстремальных условиях;</li>
+                    <li>внимательность;</li>
+                    <li>аккуратность.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- МЕДИЦИНСКИЕ ПРОТИВОПОКАЗАНИЯ -->
+        <div class="info-section">
+            <div class="info-container">
+                <div class="block-title">
+                    <div class="divider"></div>
+                    <h2>МЕДИЦИНСКИЕ ПРОТИВОПОКАЗАНИЯ</h2>
+                    <div class="divider-gradient"></div>
+                </div>
+                <div class="warning-box">
+                    <p style="margin-bottom: 15px;"><strong>Работа фельдшером не рекомендуется людям с заболеваниями:</strong></p>
+                    <ul>
+                        <li>нервно-психическими;</li>
+                        <li>сердечно-сосудистыми;</li>
+                        <li>опорно-двигательного аппарата;</li>
+                        <li>хроническими инфекционными;</li>
+                        <li>верхних дыхательных путей;</li>
+                        <li>аллергическими;</li>
+                        <li>зрительного и слухового анализаторов;</li>
+                        <li>речеголосового аппарата.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- БЛОК С КНОПКАМИ -->
+    <div class="main-buttons-section">
+        <div class="main-buttons-grid">
+            <div class="main-buttons-row">
+                <button class="main-link-btn" onclick="window.open('pp2026.pdf', '_blank')">📄 Правила приема</button>
+                <button class="main-link-btn" onclick="window.location.href='index.html'">ℹ️ Информация о приеме</button>
+                <button class="main-link-btn" onclick="document.getElementById('faqSection').scrollIntoView({ behavior: 'smooth' });">❓ Часто задаваемые вопросы</button>
+            </div>
+
+            <div class="main-buttons-row">
+                <button class="main-link-btn" onclick="window.location.href='index.html#documentsList'">📋 Перечень документов для подачи</button>
+                <button class="main-link-btn" onclick="window.location.href='index.html#specialtiesBlock'">🎓 Перечень специальностей</button>
+                <button class="main-link-btn" onclick="window.location.href='index.html#kcp'">🔢 Контрольные цифры приема</button>
+            </div>
+
+            <div class="main-buttons-row">
+                <button class="main-link-btn" onclick="window.open('Как подать заявление лично.pdf', '_blank')">📝 Как подать заявление лично</button>
+                <button class="main-link-btn" onclick="window.open('Как подать заявление через ЕПГУ.pdf', '_blank')">🏛️ Как подать заявление через ЕПГУ</button>
+                <button class="main-link-btn" onclick="window.open('Как подать заявление через почту.pdf', '_blank')">📧 Как подать заявление через почту</button>
+                <button class="main-link-btn" onclick="window.open('Как подать заявление через личный кабинет абитуриента.pdf', '_blank')">💻 Как подать заявление через ЛК абитуриента</button>
+            </div>
+
+            <div class="main-buttons-row">
+                <button class="main-link-btn" onclick="window.open('http://5.19.220.167/DVKtrm/ru_RU/', '_blank')">🔐 Личный кабинет абитуриента</button>
+                <button class="main-link-btn" onclick="window.open('ОБРАЗЕЦ заявления 2026 год.pdf', '_blank')">📄 ОБРАЗЕЦ заявления для дистанционной подачи</button>
+                <button class="main-link-btn" onclick="window.open('Заявление для подачи документов 2026 год.docx', '_blank')">✍️ Заявление на зачисление</button>
+            </div>
+
+            <div class="main-buttons-row">
+                <button class="main-link-btn" id="costBtn">💰 Стоимость обучения</button>
+                <button class="main-link-btn" onclick="window.open('целевое.html', '_blank')">🎯 Все о целевом обучении</button>
+                <button class="main-link-btn" onclick="window.open('dogovor.docx', '_blank')">📑 Образец договора об оказании платных образовательных услуг</button>
+            </div>
+
+            <div class="main-buttons-row">
+                <button class="main-link-btn" onclick="window.open('Положение об апелляционной комиссии.docx', '_blank')">⚖️ Положение об апелляционной комиссии</button>
+                <button class="main-link-btn" onclick="window.open('Положение о вступительных.docx', '_blank')">📚 Положение о вступительных испытаниях</button>
+                <button class="main-link-btn" onclick="window.open('Положение о приемной комиссии.docx', '_blank')">🏛️ Положение о приемной комиссии</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ДЛЯ СТОИМОСТИ ОБУЧЕНИЯ -->
+    <div id="costModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-title">Стоимость обучения</div>
+            <div class="modal-text">
+                На данный момент точные цифры отсутствуют. Они будут доведены до вашего сведения дополнительно.
+            </div>
+        </div>
+    </div>
+
+        <!-- БЛОК FAQ "ОСТАЛИСЬ ВОПРОСЫ?" -->
+    <div id="faqSection" class="faq-section">
+        <div class="divider"></div>
+        <div class="block-title"><h2>ОСТАЛИСЬ ВОПРОСЫ?</h2></div>
+        <div class="divider-gradient"></div>
+        <div class="faq-container">
+            <!-- 15 вопросов (скопированы из СД) -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="faq-question-text">Какие документы необходимо предоставить при подаче заявления в колледж?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <ul><li>Паспорт</li><li>Аттестат/Диплом об образовании (с Приложением)</li><li>Медицинское заключение о пригодности к обучению (справка 086-у)</li><li>Справка из кожно-венерологического диспансера</li><li>Справка из противотуберкулезного диспансера</li><li>Справка из психоневрологического диспансера</li><li>Справка из наркологического диспансера</li><li>Сертификат профилактических прививок</li><li>Флюорография</li><li>Полис ОМС</li><li>СНИЛС</li><li>Фотографии 3×4 см — 4 штуки</li></ul>
+                        <p><strong>При наличии/необходимости:</strong> документы, подтверждающие льготы, смену фамилии, участие в СВО, индивидуальные достижения.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="faq-question-text">Можно ли подать в колледж копии документов?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>Да, можно. Приёмная комиссия бесплатно сделает копии и заверит их. Однако к зачислению допускаются только поступающие, представившие оригиналы всех необходимых документов до 16:00 (МСК) 15 августа 2026 года.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="faq-question-text">Может ли несовершеннолетний поступающий подать документы самостоятельно?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>Согласие на обработку персональных данных ребёнка до 18 лет могут дать только его законные представители (родители или опекуны).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="faq-question-text">Какие медицинские документы необходимо предоставить при поступлении?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <ul><li>Медицинское заключение (справка 086-у)</li><li>Справка из кожно-венерологического диспансера</li><li>Справка из противотуберкулезного диспансера</li><li>Справка из психоневрологического диспансера</li><li>Справка из наркологического диспансера</li><li>Сертификат прививок</li><li>Флюорография</li><li>Полис ОМС</li></ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="faq-question-text">Можно ли учиться бесплатно, если уже есть СПО или ВО?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>Бесплатно среднее профессиональное образование можно получить, если образование данного уровня гражданин получает впервые. Если у вас уже есть диплом СПО по специальности, можно претендовать только на платную форму обучения.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="faq-question-text">Сколько ОГЭ нужно сдать?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>Девятиклассники должны сдать ОГЭ по четырем предметам (два обязательных + два по выбору).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="faq-question-text">Каков проходной балл?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>Проходные баллы формируются после подачи документов и зависят от конкурса. Не рекомендуем ориентироваться на прошлогодние баллы — каждый год они разные.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="faq-question-text">Как понять, проходит ли поступающий по конкурсу?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>Приёмная комиссия формирует рейтинговые списки, которые обновляются два раза в неделю. Подтверждением поступления является Приказ о зачислении 19 августа.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="faq-question-text">Какие вступительные испытания нужно пройти?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>Вступительные испытания проводятся в форме психологического тестирования (очно или дистанционно). Результаты оцениваются по системе зачет/не зачет.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="faq-question-text">Какой адрес учитывается при подаче документов?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>Учитывается адрес постоянной регистрации, указанный в паспорте. Отсутствие регистрации не является препятствием для подачи документов.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="faq-question-text">Можно ли поступить сразу на второй курс?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>Прием документов осуществляется только на первый курс. По вопросам перевода обращайтесь в учебную часть.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="faq-question-text">Как считается средний балл аттестата?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>Сумма всех оценок делится на количество предметов. Средний балл округляется до трех знаков после запятой.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="faq-question-text">Какой график занятий очного отделения?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>Занятия проводятся согласно расписанию. Стандартная нагрузка — от 3 пар в день.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="faq-question-text">На какой площадке я буду учиться?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>Учебный процесс организован на трех площадках:<br>
+                        ул. Зайцева, 28 (м. «Кировский завод»)<br>
+                        Литейный пр-кт, 56 (м. «Маяковская»)<br>
+                        Крестовский пр-кт, 18 (м. «Крестовский остров»)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Анимация появления картинок при прокрутке
+        const animContainers = document.querySelectorAll('.animation-container');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal');
+                } else {
+                    entry.target.classList.remove('reveal');
+                }
+            });
+        }, { threshold: 0.3 });
+        
+        animContainers.forEach(container => {
+            observer.observe(container);
+        });
+
+        // Слайд-шоу
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slideshow-slide');
+        const slidesContainer = document.getElementById('slideshowSlides');
+        const dotsContainer = document.getElementById('dotsContainer');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        
+        slides.forEach((_, index) => {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (index === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(index));
+            dotsContainer.appendChild(dot);
+        });
+        
+        const dots = document.querySelectorAll('.dot');
+        
+        function goToSlide(index) {
+            if (index < 0) index = slides.length - 1;
+            if (index >= slides.length) index = 0;
+            currentSlide = index;
+            slidesContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+            dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
+        }
+        
+        function nextSlide() { goToSlide(currentSlide + 1); }
+        function prevSlide() { goToSlide(currentSlide - 1); }
+        
+        prevBtn.addEventListener('click', prevSlide);
+        nextBtn.addEventListener('click', nextSlide);
+        
+        let autoSlide = setInterval(nextSlide, 4000);
+        const slideshowContainer = document.querySelector('.slideshow-container');
+        slideshowContainer.addEventListener('mouseenter', () => clearInterval(autoSlide));
+        slideshowContainer.addEventListener('mouseleave', () => { autoSlide = setInterval(nextSlide, 4000); });
+
+        // Простая анимация для FAQ
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.closest('.faq-item');
+                faqItem.classList.toggle('active');
+            });
+        });
+
+        // Модальное окно для стоимости обучения
+        const costModal = document.getElementById('costModal');
+        const costBtn = document.getElementById('costBtn');
+
+        if (costBtn) {
+            costBtn.onclick = function() {
+                costModal.style.display = 'block';
+            }
+        }
+
+        const closeModal = document.querySelector('#costModal .close-modal');
+        if (closeModal) {
+            closeModal.onclick = function() {
+                costModal.style.display = 'none';
+            }
+        }
+
+        window.onclick = function(event) {
+            if (event.target == costModal) {
+                costModal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
