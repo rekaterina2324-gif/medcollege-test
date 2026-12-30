@@ -249,13 +249,14 @@
         .contacts-block h3,
         .dod-block h3 {
             font-family: 'Mulish', sans-serif;
-            font-size: 1.6rem;
-            font-weight: 700;
+            font-size: 30px;
+            font-weight: 900;
             color: #C00000;
             text-transform: uppercase;
             letter-spacing: 2px;
             text-align: center;
-            margin: 0 0 16px;
+            line-height: 1.2;
+            margin: 0 0 30px;
             padding: 12px 0;
             position: relative;
         }
@@ -1317,16 +1318,65 @@
             .hero-half .logo-top-right img { height: 64px; }
 
             .content { padding: 40px 16px 60px; }
-            .section-heading h2 { font-size: 22px; }
-            .big-subtitle-note { font-size: 13px; }
-            .campaign-year-big { font-size: 2.2rem; }
-            .campaign-card { font-size: 13px; padding: 18px 16px; }
 
             .swipe-hint { display: block; }
             .mobile-br { display: block; }
 
-            /* Специальности — свайп */
-            .specialties-title-wrap { margin: 0 auto 24px; }
+            /* Заголовки на телефоне — единый стиль, полосы сверху/снизу, крупнее */
+            .section-heading {
+                flex-direction: column;
+                gap: 0;
+                margin-bottom: 14px;
+                margin-top: 0;
+                position: relative;
+                padding: 12px 0;
+            }
+            .section-heading .heading-line {
+                display: none;
+            }
+            .section-heading h2 {
+                font-size: clamp(22px, 5.5vw, 28px);
+                letter-spacing: 1px;
+                line-height: 1.15;
+                padding: 0;
+            }
+            .section-heading::before,
+            .section-heading::after {
+                content: '';
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 100%;
+                max-width: 320px;
+                height: 3px;
+                border-radius: 2px;
+            }
+            .section-heading::before {
+                top: 0;
+                background: linear-gradient(90deg, transparent, #002060, #002060, transparent);
+            }
+            .section-heading::after {
+                bottom: 0;
+                background: linear-gradient(90deg, transparent, #002060, #002060, transparent);
+            }
+            .section-heading.red::before,
+            .section-heading.red::after {
+                background: linear-gradient(90deg, transparent, #C00000, #C00000, transparent);
+            }
+
+            /* Контакты и ДОД на телефоне */
+            .contacts-block h3,
+            .dod-block h3 {
+                font-size: 22px;
+                margin: 0 0 20px;
+            }
+
+            .big-subtitle-note { font-size: 13px; margin: 0 auto 14px; }
+            .campaign-year-big { font-size: 2.2rem; }
+            .campaign-year-block { margin: -6px 0 14px; }
+            .campaign-card { font-size: 13px; padding: 18px 16px; }
+
+            .specialties-title-wrap { margin: 0 auto 14px; }
             .specialties-grid {
                 display: flex;
                 gap: 14px;
@@ -1343,7 +1393,6 @@
             .spec-card h3 { font-size: 19px; }
             .spec-card ul li { font-size: 14px; }
 
-            /* Кнопки одинаковой высоты */
             .big-info-buttons { flex-direction: column; gap: 10px; margin-bottom: 40px; }
             .big-info-btn,
             .big-info-btn.secondary {
@@ -1360,7 +1409,6 @@
                 flex: 1 1 auto;
             }
 
-            /* План приема — компактнее + прокрутка */
             .plan-table { font-size: 12px; min-width: 720px; }
             .plan-table th { padding: 10px 6px; font-size: 11px; }
             .plan-table td { padding: 8px 6px; }
@@ -1368,7 +1416,6 @@
             .plan-table .total-row td { font-size: 14px; }
             .plan-table .total-row .total-num { font-size: 17px; }
 
-            /* Способы подачи — свайп + номера */
             .ways-grid {
                 display: flex;
                 gap: 12px;
@@ -1381,7 +1428,6 @@
             .ways-grid::-webkit-scrollbar-thumb { background: rgba(0,32,96,0.2); border-radius: 3px; }
             .ways-grid .way-card { flex: 0 0 200px; scroll-snap-align: start; padding: 20px 12px 16px; }
 
-            /* Календарь — свайп */
             .calendar-grid {
                 display: flex;
                 gap: 14px;
@@ -1394,12 +1440,10 @@
             .calendar-grid::-webkit-scrollbar-thumb { background: rgba(0,32,96,0.2); border-radius: 3px; }
             .calendar-grid .cal-card { flex: 0 0 280px; scroll-snap-align: start; }
 
-            /* Знакомство — свайп */
             .meet-grid { gap: 10px; }
             .meet-card { flex: 0 0 200px; }
             .meet-card .meet-img { height: 100px; }
 
-            /* Документы компактнее */
             .doc-cards { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
             .doc-card { padding: 14px 10px 12px; border-radius: 12px; }
             .doc-card svg { width: 30px; height: 30px; margin-bottom: 8px; }
@@ -1411,7 +1455,6 @@
             .target-banner .tb-content { padding: 0 18px; }
             .target-banner .tb-arrow { font-size: 2rem; }
 
-            /* Карта */
             .map-block {
                 aspect-ratio: 4 / 3;
                 min-height: 240px;
@@ -1424,6 +1467,14 @@
             }
 
             .faq-question-text { font-size: 1rem; }
+
+            /* Уменьшаем разрывы после заголовков и между блоками */
+            .contacts-dod-grid { gap: 24px; margin-bottom: 30px; }
+            .docs-grid { margin-bottom: 16px; }
+            .ways-grid { margin-bottom: 30px; }
+            .calendar-grid { margin-bottom: 12px; }
+            .dorm-warning { margin-bottom: 30px; }
+            .meet-block { margin-top: 30px; margin-bottom: 30px; }
 
             .footer { padding: 44px 20px 24px; margin-top: 60px; }
             .footer-container { grid-template-columns: 1fr; gap: 30px; }
@@ -1450,7 +1501,7 @@
             .hero-half .logo-top-right { top: 75px; right: 12px; }
             .hero-half .logo-top-right img { height: 48px; }
             .content { padding: 30px 12px 50px; }
-            .section-heading h2 { font-size: 16px; }
+            .section-heading h2 { font-size: clamp(20px, 6vw, 24px); }
             .big-subtitle-note { font-size: 12px; }
             .campaign-year-big { font-size: 1.8rem; }
             .ways-grid .way-card { flex: 0 0 180px; }
@@ -1548,7 +1599,7 @@
     <!-- ===== КОНТАКТЫ + ДОД ===== -->
     <section class="contacts-dod-grid" id="contactsBlock">
         <div class="contacts-block">
-            <h3>Контакты приемной комиссии</h3>
+            <h3>Контакты<br class="mobile-br">приемной комиссии</h3>
             <div class="contact-line"><strong>Адрес:</strong> ул. Зайцева, 28</div>
             <div class="contact-line"><strong>Телефон:</strong> <a href="tel:+79112725325">8 (911) 272-53-25</a></div>
             <div class="contact-line"><strong>Почта:</strong> <a href="mailto:mk1primcom@yandex.ru" class="copy-email" title="Нажмите, чтобы скопировать">mk1primcom@yandex.ru</a></div>
@@ -1573,7 +1624,7 @@
             <a href="#mapBlock" class="map-arrow-btn">Посмотреть на карте →</a>
         </div>
         <div class="dod-block">
-            <h3>Дни открытых дверей</h3>
+            <h3>Дни открытых<br class="mobile-br">дверей</h3>
             <img src="ДОД.jpg" alt="Дни открытых дверей">
         </div>
     </section>
