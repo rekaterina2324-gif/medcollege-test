@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Целевое обучение — Медицинский колледж №1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Century Gothic', 'CenturyGothic', 'AppleGothic', sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            background: white;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Основной блок (первый экран) */
+        .med-college-hero {
+            width: 100%;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: auto;
+            min-width: 100%;
+            min-height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 1;
+        }
+
+        .hero-text {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        .logo {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            z-index: 3;
+            max-width: 180px;
+            width: 15%;
+            min-width: 100px;
+            height: auto;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .logo:active {
+            opacity: 0.7;
+        }
+
+        .college-title {
+            position: absolute;
+            top: 60px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: white;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .college-title:active {
+            opacity: 0.7;
+        }
+
+        .college-title-mobile {
+            display: none;
+        }
+
+        .specialty-title {
+            font-size: 5rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: white;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            margin: 0;
+            max-width: 90%;
+        }
+
+        /* Кнопка назад */
+        .back-button {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 55px;
+            height: 55px;
+            background: #002060;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 32, 96, 0.3);
+            text-decoration: none;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+        }
+
+        .back-button:hover {
+            background: #C00000;
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(192, 0, 0, 0.4);
+        }
+
+        .back-button:active {
+            transform: scale(0.95);
+        }
+
+        .back-icon {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* Стрелка вниз */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            cursor: pointer;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-arrow {
+            width: 40px;
+            height: 40px;
+            border-left: 2px solid white;
+            border-bottom: 2px solid white;
+            transform: rotate(-45deg);
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .scroll-arrow:hover {
+            opacity: 0.7;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(15px);
+            }
+        }
+
+        /* ========== КНОПКИ ========== */
+        .buttons-section {
+            background: white;
+            padding: 60px 20px;
+        }
+
+        .buttons-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .main-link-btn {
+            flex: 1;
+            min-width: 300px;
+            background: #002060;
+            color: white;
+            font-family: 'Century Gothic', 'CenturyGothic', 'AppleGothic', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 18px 25px;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .main-link-btn:hover {
+            background: #C00000;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(192, 0, 0, 0.3);
+        }
+
+        /* ========== ВИДЕО ========== */
+        .video-section {
+            background: white;
+            padding: 40px 20px 80px;
+            text-align: center;
+        }
+
+        .video-container {
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .video-container video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ========== РАЗДЕЛИТЕЛИ ========== */
+        .divider {
+            width: 100%;
+            max-width: 400px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #002060, #002060, transparent);
+            margin: 0 auto 30px;
+        }
+
+        .section-title {
+            font-family: 'Century Gothic', 'CenturyGothic', 'AppleGothic', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #C00000;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .divider-gradient {
+            width: 100%;
+            max-width: 400px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #002060, #002060, transparent);
+            margin: 0 auto;
+        }
+
+        /* Адаптив для планшетов */
+        @media (max-width: 800px) {
+            .specialty-title {
+                font-size: 2.5rem;
+                letter-spacing: 2px;
+            }
+            .college-title {
+                font-size: 1.1rem;
+                top: 40px;
+            }
+            .logo {
+                top: 20px;
+                left: 20px;
+                max-width: 140px;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .main-link-btn {
+                font-size: 1rem;
+                padding: 14px 20px;
+                min-width: 250px;
+            }
+        }
+
+        /* Адаптив для телефонов */
+        @media (max-width: 550px) {
+            .college-title-desktop {
+                display: none;
+            }
+            .college-title-mobile {
+                display: block;
+                position: absolute;
+                top: 15px;
+                right: 15px;
+                left: auto;
+                text-align: right;
+                font-size: 0.8rem;
+                font-weight: 400;
+                letter-spacing: 1px;
+                color: white;
+                text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+                line-height: 1.3;
+                padding: 0;
+                max-width: 60%;
+                z-index: 4;
+                background: transparent;
+            }
+            
+            .hero-background {
+                object-position: 80% 80%;
+            }
+            
+            .specialty-title {
+                font-size: 1.8rem;
+                letter-spacing: 1px;
+            }
+            
+            .back-button {
+                bottom: 20px;
+                left: 20px;
+                width: 45px;
+                height: 45px;
+            }
+            .back-icon {
+                width: 24px;
+                height: 24px;
+            }
+            .scroll-arrow {
+                width: 30px;
+                height: 30px;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .main-link-btn {
+                width: 100%;
+                min-width: auto;
+            }
+            
+            .section-title {
+                font-size: 1.3rem;
+                margin-bottom: 30px;
+            }
+            
+            .video-section {
+                padding: 30px 15px 60px;
+            }
+            .video-container {
+                border-radius: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- КНОПКА НАЗАД -->
+    <a href="index.html" class="back-button">
+        <img class="back-icon" src="Стрелка.png" alt="Назад">
+    </a>
+
+    <!-- ПЕРВЫЙ ЭКРАН -->
+    <div class="med-college-hero">
+        <img class="hero-background" src="Целевое фон.jfif" alt="Целевое обучение">
+        <div class="hero-overlay"></div>
+        <img class="logo" src="Логотип колледжа с белыми буквами.png" alt="Логотип колледжа" onclick="window.location.href='index.html'">
+        <div class="hero-text">
+            <div class="college-title college-title-desktop" onclick="window.location.href='index.html'">
+                СПб ГБПОУ "МЕДИЦИНСКИЙ КОЛЛЕДЖ №1"
+            </div>
+            <div class="college-title-mobile" onclick="window.location.href='index.html'">
+                СПб ГБПОУ<br>
+                "МЕДИЦИНСКИЙ<br>
+                КОЛЛЕДЖ №1"
+            </div>
+            <div class="specialty-title">ЦЕЛЕВОЕ ОБУЧЕНИЕ</div>
+        </div>
+        <div class="scroll-indicator" onclick="document.getElementById('buttonsSection').scrollIntoView({ behavior: 'smooth' });">
+            <div class="scroll-arrow"></div>
+        </div>
+    </div>
+
+    <!-- БЛОК С КНОПКАМИ -->
+    <div id="buttonsSection" class="buttons-section">
+        <div class="buttons-container">
+            <button class="main-link-btn" onclick="window.open('Инструкция по подаче заявления на целевое обучение.pdf', '_blank')">📄 Инструкция по подаче заявки на целевое обучение</button>
+        </div>
+    </div>
+
+    <!-- БЛОК С ВИДЕО -->
+    <div class="video-section">
+        <div class="divider"></div>
+        <div class="section-title">ПАМЯТКА ПО ЦЕЛЕВОМУ ОБУЧЕНИЮ</div>
+        <div class="divider-gradient"></div>
+        
+        <div class="video-container">
+            <video controls preload="metadata">
+                <source src="Памятка о целевом обучении.mp4" type="video/mp4">
+                Ваш браузер не поддерживает воспроизведение видео.
+            </video>
+        </div>
+    </div>
+
+    <script>
+        // Модальное окно для стоимости обучения (если нужно)
+        // (оставлено для совместимости)
+    </script>
+</body>
+</html>
